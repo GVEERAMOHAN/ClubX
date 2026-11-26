@@ -1,27 +1,27 @@
-# 🎓 ClubHub — College Club Management System
+# 🎓 ClubX — College Club Management System
 
-A full-featured Club Management System with **3 user roles**, built with HTML/CSS/JS and **Firebase** (Auth + Firestore).
+A full-featured **College Club Management System** with **3 user roles**, built using HTML, CSS, JavaScript, and Firebase (Authentication + Firestore).
 
 ## 🚀 Tech Stack
 
 | Layer | Technology |
-|-------|-----------|
+|-------|------------|
 | Frontend | HTML + CSS + JavaScript |
-| Authentication | Firebase Auth (Email/Password) |
+| Authentication | Firebase Authentication (Email/Password) |
 | Database | Cloud Firestore (NoSQL) |
 
 ## 👥 User Roles
 
 | Role | Access |
 |------|--------|
-| **Admin** | Full control — manage clubs, events, announcements, users |
-| **Coordinator** | Manage assigned clubs — events, announcements, member join requests |
-| **Student** | Browse clubs, join/leave, view events & announcements |
+| **Admin** | Full control — manage clubs, events, announcements, and users |
+| **Coordinator** | Manage assigned clubs — events, announcements, and member join requests |
+| **Student** | Browse clubs, join/leave clubs, and view events and announcements |
 
 ## 📁 Project Structure
 
-```
-club-management-system/
+```text
+clubx/
 ├── index.html              ← Home + Login + Register
 ├── student.html            ← Student dashboard
 ├── coordinator.html        ← Coordinator dashboard
@@ -29,7 +29,7 @@ club-management-system/
 ├── css/
 │   └── style.css           ← All styles
 ├── js/
-│   ├── firebase-config.js  ← Firebase init + helpers
+│   ├── firebase-config.js  ← Firebase initialization + helpers
 │   ├── auth.js             ← Login/Register/Logout
 │   ├── student.js          ← Student logic
 │   ├── coordinator.js      ← Coordinator logic
@@ -39,14 +39,18 @@ club-management-system/
 
 ## 🔧 Setup Instructions
 
-### Step 1: Create Firebase Project
-1. Go to [Firebase Console](https://console.firebase.google.com/)
-2. Click **"Add Project"** → name it (e.g., `club-management`) → Create
-3. Go to **Project Settings** → scroll down → click **"Add app"** → choose **Web (</>) **
-4. Copy the config object
+### Step 1: Create a Firebase Project
 
-### Step 2: Add Firebase Config
-Open `js/firebase-config.js` and replace the placeholder values:
+1. Go to the [Firebase Console](https://console.firebase.google.com/).
+2. Click **Add Project** and enter a project name (e.g., `clubx`).
+3. Complete the project creation process.
+4. Go to **Project Settings** → **Your Apps** → **Add App**.
+5. Select **Web (`</>`)** and register your application.
+6. Copy the Firebase configuration object.
+
+### Step 2: Add Firebase Configuration
+
+Open `js/firebase-config.js` and replace the placeholder values with your Firebase project configuration:
 
 ```javascript
 const firebaseConfig = {
@@ -59,25 +63,38 @@ const firebaseConfig = {
 };
 ```
 
-### Step 3: Enable Firebase Auth
-1. In Firebase Console → **Authentication** → **Get Started**
-2. Enable **Email/Password** sign-in method
+### Step 3: Enable Firebase Authentication
 
-### Step 4: Create Firestore Database
-1. In Firebase Console → **Firestore Database** → **Create Database**
-2. Start in **Test Mode** (for development)
-3. Choose your region → **Enable**
+1. Open Firebase Console → **Authentication**.
+2. Click **Get Started**.
+3. Enable the **Email/Password** sign-in method.
 
-### Step 5: Create Admin Account
-1. Open `index.html` and register as a student or coordinator
-2. Go to Firebase Console → Firestore → `users` collection
-3. Find your user document → change `role` field to `"admin"`
-4. Refresh the page — you'll be redirected to the Admin dashboard
+### Step 4: Create a Firestore Database
+
+1. Open Firebase Console → **Firestore Database**.
+2. Click **Create Database**.
+3. Select a suitable database region.
+4. Configure the security rules for your application.
+5. Click **Enable**.
+
+### Step 5: Create an Admin Account
+
+1. Open `index.html` and register an account as a student or coordinator.
+2. Go to Firebase Console → **Firestore Database** → `users` collection.
+3. Find your user document using your Firebase Authentication UID.
+4. Change the `role` field to `"admin"`.
+5. Refresh the application to access the Admin Dashboard.
+
+**Note:** Only trusted administrators should be able to assign admin privileges. Do not allow users to change their own roles.
 
 ### Step 6: Run the Project
-Open `index.html` in a browser using **Live Server** (VS Code extension) or any local server.
 
-> ⚠️ Firebase requires HTTP(S), so opening the file directly (`file://`) won't work. Use Live Server.
+1. Open the project folder in Visual Studio Code.
+2. Install the **Live Server** extension.
+3. Right-click `index.html`.
+4. Select **Open with Live Server**.
+
+> ⚠️ Firebase requires an HTTP(S) environment. Opening the HTML file directly using `file://` may not work.
 
 ## 📊 Firestore Collections
 
@@ -89,33 +106,38 @@ Open `index.html` in a browser using **Live Server** (VS Code extension) or any 
 | `announcements` | title, content, clubId, postedBy, createdAt |
 | `joinRequests` | studentId, studentName, studentEmail, clubId, status, requestedAt |
 
-## 🎨 Architecture Diagram (for presentation)
+## 🏗️ Architecture Diagram
 
-```
+```text
 ┌────────────────────────────────────────────────────────┐
-│                    FRONTEND (Browser)                  │
-│  ┌──────────┐  ┌──────────────┐  ┌──────────────────┐ │
-│  │ index.html│  │ student.html │  │ coordinator.html │ │
-│  │ (Public)  │  │ (Student)    │  │ (Coordinator)    │ │
-│  └──────────┘  └──────────────┘  └──────────────────┘ │
-│                     ┌──────────────┐                   │
-│                     │  admin.html  │                   │
-│                     │  (Admin)     │                   │
-│                     └──────────────┘                   │
-│  ┌─────────────────────────────────────────────────┐   │
-│  │              JavaScript (auth.js, *.js)         │   │
-│  └────────────────────┬────────────────────────────┘   │
-└───────────────────────┼────────────────────────────────┘
-                        │ Firebase SDK
-┌───────────────────────┼────────────────────────────────┐
-│               FIREBASE (Backend-as-a-Service)          │
-│  ┌────────────────┐   │   ┌───────────────────────┐    │
-│  │  Firebase Auth  │◄──┼──►│  Cloud Firestore (DB) │   │
-│  │  (Login/Signup) │   │   │  (NoSQL Database)     │   │
-│  └────────────────┘   │   └───────────────────────┘    │
+│                    FRONTEND (Browser)                   │
+│                                                        │
+│  ┌──────────┐  ┌──────────────┐  ┌──────────────────┐  │
+│  │index.html│  │ student.html │  │ coordinator.html │  │
+│  │ (Public) │  │  (Student)   │  │  (Coordinator)   │  │
+│  └──────────┘  └──────────────┘  └──────────────────┘  │
+│                                                        │
+│                  ┌──────────────┐                      │
+│                  │  admin.html  │                      │
+│                  │   (Admin)    │                      │
+│                  └──────────────┘                      │
+│                                                        │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │          JavaScript (auth.js, role-based JS)     │  │
+│  └───────────────────────┬──────────────────────────┘  │
+└──────────────────────────┼─────────────────────────────┘
+                           │ Firebase SDK
+┌──────────────────────────┼─────────────────────────────┐
+│                 FIREBASE BACKEND                       │
+│                                                        │
+│  ┌────────────────┐       ┌────────────────────────┐   │
+│  │ Firebase Auth  │◄─────►│    Cloud Firestore     │   │
+│  │ (Login/Signup) │       │     (NoSQL Database)   │   │
+│  └────────────────┘       └────────────────────────┘   │
+│                                                        │
 └────────────────────────────────────────────────────────┘
 ```
 
 ## 📝 License
 
-This is a college project. Free to use for educational purposes.
+This is a college project intended for educational purposes. Free to use and modify for educational purposes.
